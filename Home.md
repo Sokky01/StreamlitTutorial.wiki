@@ -10,16 +10,15 @@
 　7.　まとめ
 
 ## 1. Stramlitとは？  
-**Pythonで簡単にWebアプリケーションを構築できるオープンソースフレームワーク**です。  
-バックエンドの詳しい知識がなくても、少ないコード量で、データの可視化や双方向性のあるUIを作成できます。
+　**Pythonで簡単にWebアプリケーションを構築できるオープンソースフレームワーク**です。  
+バックエンドの詳しい知識がなくても、少ないコード量で、データの可視化や双方向性のあるUIを作成できます。今回はその中でも５種類の[コンポーネント](https://docs.kanaries.net/ja/topics/Streamlit/streamlit-components)とそれに関わる各３～４種類ほどの[ウィジェット](https://www.issoh.co.jp/tech/details/3321/#:~:text=%E3%82%A6%E3%82%A3%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%81%AF%E3%80%81%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%81%A8%E3%81%AE,%E4%BE%BF%E5%88%A9%E3%81%AA%E3%83%84%E3%83%BC%E3%83%AB%E3%81%A8%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82)を紹介します。（※Streamlitを使うためにまず_import streamlit as st_を記述してください。）
 ## 2. テキスト表示コンポーネント
 ### ・主なウィジェット  
 　**①　st.title()**  
 　　タイトルを表示します。 
 
-　**コード例**  
-  　　_import streamlit as st_  
-  　　_st.title_("Hello World!")
+　**コード例**    
+  　　_st.title_("Hello 川畑先生!")
 
 　**②　st.header() / st.subheader()**  
 　　セクションタイトルを表示します。  
@@ -101,4 +100,85 @@
 　　_["りんご", "バナナ", "みかん"])_  
 　　_st.write(f"あなたの選択：{option}")_  
 
+　**④　 st.checkbox() / st.radio()**  
+　　チェックボックスやラジオボタンで選択を受け取ります。  
 
+　**コード例**  
+　　_agree = st.checkbox_("利用規約に同意します")  
+　　_if agree_:  
+　　_st.write_("ありがとうございます！")  
+
+　　_genre = st.radio_("好きなジャンルを選択：", ("SF", "アクション", "コメディ"))  
+　　_st.write(f"選択ジャンル：{genre}")_  
+
+## 5. レイアウトコンポーネント
+### ・主なウィジェット  
+　**①　st.sidebar**  
+　　サイドバーにウィジェットを配置します。 
+
+　**コード例**  
+  　　_option = st.sidebar.selectbox_(  
+　　　"サイドバーのメニュー",  
+　　　["ホーム", "データ", "設定"])  
+
+　　　_st.write(f"現在のページ：{option}")_  
+
+　**②　st.columns()**  
+　　複数列にレイアウトを分割します。  
+
+　**コード例**  
+　　_col1, col2, col3 = st.columns(3)_  
+　　_col1.write_("コラム1")  
+　　_col2.write_("コラム2")  
+　　_col3.write_("コラム3")  
+
+　**③　st.expander()**  
+　　詳細を折りたたんで表示できます。  
+
+　**コード例**  
+　　_with st.expander_("詳細を表示"):  
+　　_st.write_("ここに詳細情報が表示されます。")  
+
+## 6. ステータス表示コンポーネント
+### ・主なウィジェット  
+　**①　st.progress()**  
+　　進捗バーを表示します。 
+
+　**コード例**  
+  　　import time
+
+　　　progress = st.progress(0)  
+　　　for i in range(100):  
+　　　time.sleep(0.05)  
+　　　progress.progress(i + 1)  
+　　　st.success("完了しました！")   
+
+　**②　st.spinner()**  
+　　処理中のスピナーを表示します。  
+
+　**コード例**  
+　　with st.spinner("データ処理中..."):  
+　　time.sleep(2)  
+　　st.success("処理が完了しました！")  
+
+　**③　st.error(), st.warning(), st.info(), st.success()**  
+　　メッセージを種類ごとに表示できます。  
+
+　**コード例**  
+　　st.info("情報メッセージ")  
+　　st.warning("注意メッセージ")  
+　　st.error("エラーメッセージ")  
+　　st.success("成功メッセージ！")  
+
+## 7. まとめ  
+　　  これらウイジェットは、UIの部品となるものです。  
+　　このようにStreamlitを使いこなすことで簡単にWebサイトを作ることができます。  
+| コンポーネント分類 | 主な関数 | 用途 |
+| ---- | ---- | ---- |
+| テキスト表示 | st.title, st.markdown, st.header | テキストやタイトルを表示 |
+| データ表示 | st.dataframe, st.table, st.chart | データの可視化 |
+| 入力ウィジェット | st.text_input, st.slider, st.selectbox | ユーザー入力を受け取る |
+| レイアウト | st.sidebar, st.columns, st.expander | ページ構成を整理 |
+| ステータス表示 | st.progress, st.spinner, st.success | 状態や進捗を可視化 |
+
+　　**これらはほんの一部ですから、他のウィジェットも調べて使いこなせるように頑張りましょう！**
